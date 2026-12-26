@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sambossa Rio — Links</title>
+<meta name="description" content="Sambossa Rio — Bossa Nova, MPB e Samba Raiz. Contratação pelo WhatsApp e aplicativos de Max Bularque.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:#0b1f16; color:#fff8e7; min-height:100vh; }
+  .fundo { position:fixed; inset:0; z-index:0; background:radial-gradient(ellipse 90% 42% at 50% 0%,rgba(212,175,55,.28),transparent 65%),linear-gradient(180deg,#0e2b1d,#071a11); }
+  .conteudo { position:relative; z-index:1; max-width:520px; margin:0 auto; padding:36px 20px 44px; text-align:center; }
+  .logo { width:132px; height:132px; border-radius:50%; object-fit:cover; border:3px solid #d4af37; box-shadow:0 0 0 6px rgba(212,175,55,.18),0 12px 32px rgba(0,0,0,.55); background:#123524; }
+  h1 { margin-top:18px; font-size:2.15rem; letter-spacing:.04em; line-height:1.1; color:#f3d67b; text-transform:uppercase; }
+  .generos { margin-top:8px; font-size:1.18rem; font-weight:600; color:#fff; }
+  .cidade { margin-top:6px; font-size:1.02rem; color:#cfe6d8; line-height:1.45; }
+  .som { margin-top:24px; width:100%; padding:18px 22px; border-radius:999px; border:2px solid #f7df8e; background:rgba(212,175,55,.16); color:#ffe9a8; font-size:1.22rem; font-weight:800; line-height:1.25; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.4); -webkit-tap-highlight-color:transparent; }
+  .som:active { transform:scale(.985); }
+  .som .detalhe { display:block; margin-top:4px; font-size:.98rem; font-weight:600; color:#d9c98a; }
+  .som.tocando { background:linear-gradient(180deg,#ffe9a8,#e7c65c); color:#10251a; }
+  .som.tocando .detalhe { color:#4a3a08; }
+  .botoes { margin-top:22px; display:flex; flex-direction:column; gap:16px; }
+  a.botao { display:block; text-decoration:none; padding:20px 22px; border-radius:18px; font-size:1.28rem; font-weight:800; line-height:1.25; color:#10251a; background:linear-gradient(180deg,#ffe9a8,#e7c65c); border:2px solid #f7df8e; box-shadow:0 10px 24px rgba(0,0,0,.45); }
+  a.botao:active { transform:scale(.985); }
+  a.botao .detalhe { display:block; margin-top:5px; font-size:1.02rem; font-weight:600; color:#4a3a08; }
+  a.botao.verde { color:#fff; background:linear-gradient(180deg,#1fa855,#128c4a); border-color:#35c46f; }
+  a.botao.verde .detalhe { color:#dff7e8; }
+  a.botao.escuro { color:#fff8e7; background:rgba(255,255,255,.08); border-color:rgba(212,175,55,.65); }
+  a.botao.escuro .detalhe { color:#d9c98a; }
+  .rodape { margin-top:30px; font-size:.98rem; color:#bcd8c8; }
+</style>
+</head>
+<body>
+<div class="fundo"></div>
+<main class="conteudo">
+  <img class="logo" src="img/logo-sambossa-rio.jpg" alt="Logo do Sambossa Rio">
+  <h1>Sambossa Rio</h1>
+  <p class="generos">Bossa Nova, MPB e Samba Raiz</p>
+  <p class="cidade">Shows em hotéis, restaurantes e eventos<br>Blumenau/SC e região</p>
+  <button class="som" id="botao-som" type="button" aria-pressed="false"><span id="som-titulo">♪ Ouvir música</span><span class="detalhe" id="som-detalhe">“Gema Carioca”, de Max Bularque</span></button>
+  <audio id="musica" src="audio/gema-carioca-fundo.mp3" loop preload="metadata"></audio>
+  <nav class="botoes">
+    <a class="botao verde" href="https://wa.me/5547999790478">Contratação pelo WhatsApp<span class="detalhe">Toque aqui para pedir orçamento do show</span></a>
+    <a class="botao" href="https://pay.kiwify.com.br/F4sscK6">Na Altura do seu Tom<span class="detalhe">Aplicativo para músicos — R$ 39,90</span></a>
+    <a class="botao" href="https://pay.kiwify.com.br/oT0zOpO">Escalas na Sua Mão<span class="detalhe">Aplicativo de escalas — R$ 39,90</span></a>
+    <a class="botao escuro" href="https://www.youtube.com/@maxbularque-MPB">YouTube<span class="detalhe">@maxbularque-MPB</span></a>
+    <a class="botao escuro" href="https://www.tiktok.com/@maxbularque">TikTok<span class="detalhe">@maxbularque</span></a>
+  </nav>
+  <p class="rodape">Max Bularque e Grupo Sambossa Rio</p>
+</main>
+<script>
+(function () {
+  var musica = document.getElementById('musica');
+  var botao = document.getElementById('botao-som');
+  var titulo = document.getElementById('som-titulo');
+  var detalhe = document.getElementById('som-detalhe');
+  var desligadoPeloVisitante = false;
+  var subindoVolume = null;
+
+  function mostrarTocando() {
+    botao.classList.add('tocando');
+    botao.setAttribute('aria-pressed', 'true');
+    titulo.textContent = '♪ Pausar música';
+    detalhe.textContent = 'Tocando “Gema Carioca” — toque para desligar';
+  }
+  function mostrarParado() {
+    botao.classList.remove('tocando');
+    botao.setAttribute('aria-pressed', 'false');
+    titulo.textContent = '♪ Ouvir música';
+    detalhe.textContent = '“Gema Carioca”, de Max Bularque';
+  }
+  function tocar() {
+    musica.volume = 0;
+    var promessa = musica.play();
+    if (promessa && promessa.catch) { promessa.catch(function () {}); }
+    clearInterval(subindoVolume);
+    subindoVolume = setInterval(function () {
+      if (musica.volume < 0.95) { musica.volume = Math.min(1, musica.volume + 0.05); }
+      else { clearInterval(subindoVolume); }
+    }, 90);
+  }
+  botao.addEventListener('click', function () {
+    if (musica.paused) { desligadoPeloVisitante = false; tocar(); }
+    else { desligadoPeloVisitante = true; musica.pause(); }
+  });
+  musica.addEventListener('playing', mostrarTocando);
+  musica.addEventListener('pause', mostrarParado);
+  // Celular bloqueia som automático: a música começa no primeiro toque na página.
+  document.addEventListener('pointerdown', function (evento) {
+    if (desligadoPeloVisitante || !musica.paused) { return; }
+    if (botao.contains(evento.target)) { return; }
+    tocar();
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
